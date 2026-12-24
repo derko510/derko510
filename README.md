@@ -1,22 +1,23 @@
 <h1 align="center">Hi, I'm Derrick 👋</h1>
 <p align="center">
-  <em>Software Engineer | AI Enthusiast | Full-Stack Developer | Builder</em>
+  <em>Software Engineer | AI Engineer | Full-Stack Developer | Builder</em>
 </p>
 
 ---
 
 ## 🚀 About Me
 
-- 🎓 Studying for my MS in Computer Science (AI), Georgia Tech | BS in CS, UCSC  
+- 💼 System Engineer at Arch Capital Group, building AI-powered Azure reporting tools and automation  
+- 🎓 MS in Computer Science (AI), Georgia Tech | BS in CS, UCSC  
 - 🛠️ I build full-stack tools, automations, and dashboards that solve real-world problems  
-- 🤖 Passionate about AI, automation, developer tooling, and clean system design  
-- 🧠 Always tinkering — whether it’s building bots, deploying ML apps, or optimizing infrastructure
+- 🤖 Passionate about AI agents, automation, developer tooling, and clean system design  
+- 🧠 Always tinkering: building bots, deploying ML apps, or optimizing infrastructure
 
 ---
 
 ## 🧰 Tech Stack
 
-![My Skills](https://skillicons.dev/icons?i=js,ts,react,tailwind,html,css,nodejs,express,postgres,mysql,mongodb,python,java,spring,azure,docker,git,github,vscode,linux)
+![My Skills](https://skillicons.dev/icons?i=js,ts,react,nextjs,tailwind,html,css,nodejs,express,fastapi,postgres,mysql,mongodb,python,java,spring,c,cpp,cs,rust,powershell,bash,azure,vercel,docker,git,github,vscode,linux)
 
 ---
 
