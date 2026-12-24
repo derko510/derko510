@@ -32,16 +32,16 @@
   <picture>
     <source
       media="(prefers-color-scheme: dark)"
-      srcset="https://raw.githubusercontent.com/derko510/derko510/main/dist/github-snake-dark.svg"
+      srcset="https://derko510.github.io/derko510/github-snake-dark.svg"
     />
     <source
       media="(prefers-color-scheme: light)"
-      srcset="https://raw.githubusercontent.com/derko510/derko510/main/dist/github-snake.svg"
+      srcset="https://derko510.github.io/derko510/github-snake.svg"
     />
     <!-- Fallback for browsers that don’t support <picture> -->
     <img
       alt="GitHub Contribution Snake"
-      src="https://raw.githubusercontent.com/derko510/derko510/main/dist/github-snake.svg"
+      src="https://derko510.github.io/derko510/github-snake.svg"
     />
   </picture>
 </p>

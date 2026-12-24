@@ -1,39 +1,48 @@
 name: Generate Snake Animation
 
-# Triggers: daily schedule + manual dispatch
+# Draws the snake every night and publishes it with GitHub Pages. It never commits anything.
 on:
   schedule:
     - cron: "0 0 * * *"   # every day at midnight UTC
   workflow_dispatch:      # enables manual runs
 
 permissions:
-  contents: write         # allow pushing back to the repo
+  contents: read          # no pushing to the repo
+  pages: write
+  id-token: write
+  actions: write          # for the last step
+
+concurrency:
+  group: snake
 
 jobs:
   generate-snake:
     name: generate-snake-game-from-github-contribution-grid
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
 
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
-
       - name: Generate GitHub contribution snake
         uses: Platane/snk@v3.3.0
         with:
-          # required: your GitHub username
           github_user_name: derko510
-          # outputs: one per line, can include query params
           outputs: |
-            # Light‑mode SVG with SteelBlue snake
             dist/github-snake.svg?color_snake=%234682B4
-            # Dark‑mode SVG with SteelBlue snake
             dist/github-snake-dark.svg?palette=github-dark&color_snake=%234682B4
-            # GIF version with SteelBlue snake
-            dist/ocean.gif?color_snake=%234682B4
 
-      - name: Commit & Push generated files
-        uses: EndBug/add-and-commit@v9
+      - name: Pack the pictures
+        uses: actions/upload-pages-artifact@v5
         with:
-          message: "🐍 Generated contribution snake"
-          add: "dist"
+          path: dist
+
+      - name: Publish them
+        id: publish
+        uses: actions/deploy-pages@v5
+
+      # GitHub switches off nightly jobs after 60 days without a commit. Switching it on again restarts the count.
+      - name: Keep the nightly job on
+        run: gh api --method PUT "repos/$GITHUB_REPOSITORY/actions/workflows/snake%20animation.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
